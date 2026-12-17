@@ -47,7 +47,27 @@ Before editing, inspect the consuming project instead of assuming a stack:
 - `package.json`, `vite.config.*`, `resources/js`, and `.svelte` files for Svelte or frontend tooling.
 - `Modules/`, `module.json`, and `config/modules.php` for Nwidart module structure.
 - Existing routes, controllers, Blade views, components, tests, and sibling files for local conventions.
-- For non-trivial Laravel, Svelte, framework, or package API decisions, use official/version-aware documentation tooling when available. Skip docs lookup for trivial mechanical edits that do not depend on API behavior.
+
+## Documentation Hierarchy
+Choose the authoritative source for each question. Follow the instruction precedence above and use documentation that matches the project's supported versions. Skip lookups for mechanical edits that do not depend on API behavior.
+
+| Question | Primary source |
+| --- | --- |
+| PHP language behavior and native functions | [PHP Manual](https://www.php.net/manual/en/) and the relevant PHP migration guides |
+| PHP language evolution and design rationale | [PHP RFCs](https://wiki.php.net/rfc). Check the RFC status and verify released behavior in the manual. |
+| PHP coding standards | Applicable [PHP-FIG PSRs](https://www.php-fig.org/psr/), including PSR-12 |
+| Laravel and supported packages | Laravel Boost MCP documentation search for the installed versions |
+| Svelte and SvelteKit | Official Svelte MCP documentation tools |
+| MetaFramework architecture and conventions | This package's shared instructions and applicable rules |
+| Business logic | The consuming project's documentation and confirmed business requirements |
+
+For other framework or package APIs, or when an MCP tool is unavailable, consult the official documentation for the installed version.
+
+## PHP Documentation and Compatibility
+- Before recommending or implementing PHP features, read the target project's `require.php` constraint in `composer.json`. Keep changes compatible with the full supported range, including the minimum version. The local PHP runtime alone cannot establish that range.
+- Look up the relevant PHP Manual entry on php.net for unfamiliar or version-sensitive features, complex type declarations, ambiguous behavior, deprecations, and modern alternatives to legacy patterns. Check native function signatures, return values, and exceptions there when they affect correctness.
+- For version-specific changes, check the relevant PHP migration guides and the manual entry's changelog for availability, incompatible changes, and deprecations.
+- Prefer documented behavior over memory. If the documentation is unavailable or inconclusive, state what remains uncertain and verify against a supported runtime when possible.
 
 ## Execution Discipline
 - Before modifying code, establish the root cause, identify the complete affected behavior and its state transitions, and define how the original report will be verified through its real entrypoint. Do not stack speculative or symptom-level patches. If a change exposes another failure or invalidates an earlier assumption, stop, reassess the whole flow, and update the diagnosis before making another change.
